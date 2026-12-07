@@ -767,6 +767,8 @@ def main(argv: list[str] | None = None) -> int:
         return 1
 
     _flush(f"   Guest:  {guest_path}")
+    if environment.get("project_version"):
+        _flush(f"   Project version: {environment['project_version']}")
     if environment.get("host_os_pretty_name"):
         _flush(f"   Host:   {environment['host_os_pretty_name']}")
     if environment.get("kernel_version"):
